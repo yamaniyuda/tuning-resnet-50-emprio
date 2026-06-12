@@ -1,0 +1,12 @@
+flowchart TD
+    B["1 batch (4 gambar + kotak asli)"] --> GPU["pindah ke GPU"]
+    GPU --> FWD["FORWARD (AMP):<br/>model(gambar, target) hitung error"]
+    FWD --> LOSS["loss = rpn_cls + rpn_box + roi_cls + roi_box"]
+    LOSS --> CHK{"loss nan / inf?"}
+    CHK -->|ya| SKIP["lewati batch"]
+    CHK -->|tidak| BWD["BACKWARD: hitung gradien"]
+    BWD --> CLIP["clip gradien max 5.0"]
+    CLIP --> STEP["optimizer.step() - GESER BOBOT"]
+    STEP --> ZERO["reset gradien"]
+    ZERO --> NEXT["batch berikutnya"]
+    SKIP --> NEXT

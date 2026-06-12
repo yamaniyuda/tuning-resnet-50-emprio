@@ -1,0 +1,12 @@
+flowchart TD
+    START(["Model awal:<br/>otak COCO + kepala BARU (masih bodoh soal embrio)"]) --> A
+    A["1. AMBIL 4 gambar latih<br/>+ kunci jawaban (kotak asli)"] --> B["2. MODEL MENEBAK<br/>(forward) - di mana cell & fragment?"]
+    B --> C["3. LOSS = seberapa MELESET<br/>tebakan vs kunci jawaban<br/>(satu angka, mis. 4.64)"]
+    C --> D["4. GRADIEN (backward)<br/>tiap bobot: 'kamu harus naik/turun'"]
+    D --> E["5. optimizer.step()<br/>GESER semua bobot sedikit ke arah benar"]
+    E --> F{"epoch habis?"}
+    F -->|"belum (ulang ~308x per epoch)"| A
+    F -->|"sudah"| G["6. EVALUASI di data val<br/>ukur mAP, simpan best.pth"]
+    G --> H{"20 epoch selesai?"}
+    H -->|belum| A
+    H -->|sudah| DONE(["Model PINTAR soal embrio<br/>loss 0.29, mAP 0.81"])

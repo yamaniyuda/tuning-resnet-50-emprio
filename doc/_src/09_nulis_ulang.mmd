@@ -1,0 +1,7 @@
+flowchart TD
+    L1["1. SIAPKAN DATA<br/>gambar + label kotak (COCO)"] --> L2["2. BIKIN Dataset class<br/>kembalikan (image, target)"]
+    L2 --> L3["3. RAKIT MODEL<br/>muat pretrained + ganti kepala"]
+    L3 --> L4["4. PILIH optimizer + loss"]
+    L4 --> L5["5. LOOP TRAINING<br/>forward, loss, backward, step"]
+    L5 --> L6["6. EVALUASI<br/>ukur mAP di validasi"]
+    L6 --> L7["7. SIMPAN checkpoint terbaik"]

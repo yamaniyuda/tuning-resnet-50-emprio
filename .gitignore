@@ -1,0 +1,21 @@
+# dataset & arsip
+archive.zip
+data/
+
+# output training
+checkpoints/
+outputs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# torch hub cache (kalau ada di proyek)
+.cache/
+
+# wheels (file .whl besar, jangan masuk git)
+wheels/
+*.whl

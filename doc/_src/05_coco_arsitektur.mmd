@@ -1,0 +1,7 @@
+flowchart TD
+    COCO["Dataset COCO"] --> A1["Faster R-CNN ResNet-50"] --> W1["bobot fasterrcnn coco .pth"]
+    COCO --> A2["YOLOv8"] --> W2["bobot yolov8 coco .pt"]
+    COCO --> A3["RetinaNet"] --> W3["bobot retinanet coco .pth"]
+    W1 -.->|HANYA muat ke| A1
+    W2 -.->|HANYA muat ke| A2
+    W3 -.->|HANYA muat ke| A3

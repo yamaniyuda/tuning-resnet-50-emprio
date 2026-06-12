@@ -1,0 +1,15 @@
+flowchart TD
+    IMG["Gambar masuk (resize 512)"] --> BB
+    subgraph BACKBONE["BACKBONE - ResNet-50 (5 stage)"]
+        BB["Ekstrak fitur:<br/>tepi - tekstur - bentuk - objek"]
+    end
+    BB --> FPN["FPN<br/>gabung fitur besar + kecil"]
+    FPN --> RPN["TAHAP 1 - RPN<br/>usulkan ~1000 kotak kandidat"]
+    RPN --> ROI
+    FPN --> ROI
+    subgraph ROIHEADS["TAHAP 2 - ROI Heads"]
+        ROI["Untuk tiap kandidat"] --> H1["Box regressor<br/>rapikan posisi kotak"]
+        ROI --> H2["Box predictor (KEPALA)<br/>ini kelas apa?"]
+    end
+    H1 --> OUT["OUTPUT: boxes + labels + scores"]
+    H2 --> OUT

@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor U as Terminal
+    participant T as train.py
+    participant C as config.py
+    participant D as dataset.py
+    participant Tr as transforms.py
+    participant M as model.py
+    participant E as engine.py
+    participant Ut as utils.py
+    U->>T: python train.py
+    T->>C: import CONFIG (setelan)
+    T->>Tr: build_transforms()
+    T->>D: CocoDetectionDataset(...)
+    T->>M: build_model() rakit + GANTI KEPALA
+    loop SETIAP EPOCH (20x)
+        T->>E: train_one_epoch(...)
+        E->>D: ambil batch (via DataLoader)
+        D->>Tr: augmentasi tiap gambar
+        E->>Ut: collate_fn() gabung batch
+        Note over E: forward, loss, backward, optimizer.step()
+        T->>E: evaluate() hitung mAP
+        T->>Ut: save_checkpoint() best.pth
+    end
+    T->>U: Selesai. mAP terbaik = ...

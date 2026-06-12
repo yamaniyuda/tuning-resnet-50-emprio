@@ -1,0 +1,7 @@
+flowchart LR
+    subgraph Sebelum["Sebelum 1 langkah"]
+        W1["bobot ke-734.512<br/>nilai = 0.500"]
+    end
+    W1 --> CALC["gradien bilang:<br/>'turunkan sedikit'<br/>(lr x gradien = -0.012)"]
+    CALC --> W2["nilai BARU = 0.488"]
+    W2 --> NEXT["lain kali tebakan<br/>sedikit lebih benar"]

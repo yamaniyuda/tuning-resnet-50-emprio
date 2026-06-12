@@ -1,0 +1,23 @@
+mindmap
+  root((Tuning ResNet-50 untuk embrio))
+    Konsep
+      COCO adalah dataset
+      Bobot menempel ke 1 arsitektur
+      Tuning: pakai ulang + ganti kepala
+      Tidak membongkar arsitektur
+    Model
+      Backbone ResNet-50
+      FPN
+      RPN
+      Kepala diganti
+    File
+      config setelan
+      dataset dan transforms
+      model rakit + ganti kepala
+      engine loop + mAP
+      train.py ENTRY
+      predict.py pakai hasil
+    Belajar
+      forward ke loss
+      backward ke gradien
+      optimizer.step geser bobot

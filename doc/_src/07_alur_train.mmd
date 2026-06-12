@@ -1,0 +1,19 @@
+flowchart TD
+    START(["python train.py"]) --> ARGS["Baca argumen + CONFIG"]
+    ARGS --> DEV{"GPU ada?"}
+    DEV -->|ya| GPU["pakai CUDA + AMP"]
+    DEV -->|tidak| CPU["pakai CPU (lambat)"]
+    GPU --> DATA
+    CPU --> DATA
+    DATA["Buat Dataset + DataLoader"] --> MODEL["build_model()<br/>muat bobot COCO + ganti kepala 3 kelas"]
+    MODEL --> OPT["optimizer SGD + scheduler + AMP"]
+    OPT --> LOOP
+    LOOP{"masih ada epoch?"} -->|ya| TRAIN["train_one_epoch()"]
+    TRAIN --> LRSTEP["LR turun 10x tiap 8 epoch"]
+    LRSTEP --> EVAL["evaluate() mAP di val"]
+    EVAL --> BEST{"mAP terbaik?"}
+    BEST -->|ya| SAVEBEST["simpan best.pth"]
+    BEST -->|tidak| SAVELAST
+    SAVEBEST --> SAVELAST["simpan last.pth"]
+    SAVELAST --> LOOP
+    LOOP -->|tidak| DONE(["Selesai - best.pth siap"])

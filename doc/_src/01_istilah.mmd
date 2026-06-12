@@ -1,0 +1,5 @@
+flowchart LR
+    DATA["Dataset COCO<br/>(buku pelajaran)"] -->|dipakai melatih| TRAIN["proses training"]
+    ARCH["Arsitektur<br/>(rangka otak)"] --> TRAIN
+    TRAIN -->|menghasilkan| W["Bobot .pth<br/>(isi ingatan)"]
+    W -->|dimuat ke| ARCH2["Arsitektur yang sama"]

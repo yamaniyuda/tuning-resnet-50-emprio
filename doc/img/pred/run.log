@@ -1,0 +1,77 @@
+C:\Users\darko\AppData\Local\Programs\Python\Python314\Lib\site-packages\torch\_utils.py:106: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  untyped_storage = torch.UntypedStorage(self.size(), device=device)
+C:\Users\darko\AppData\Local\Programs\Python\Python314\Lib\site-packages\torchvision\models\detection\backbone_utils.py:162: UserWarning: Changing trainable_backbone_layers has no effect if neither pretrained nor pretrained_backbone have been set to True, falling back to trainable_backbone_layers=5 so that all layers are trainable
+  warnings.warn(
+[i] Model: C:\dev\tuning-resnet-50-emprio\checkpoints\best_maskrcnn.pth | kelas: ['__background__', 'cell', 'fragment'] | device: cuda
+[i] Validasi: 316 gambar
+  ... 50/316
+  ... 100/316
+  ... 150/316
+  ... 200/316
+  ... 250/316
+  ... 300/316
+
+=== RINGKASAN ===
+{
+  "n_images": 316,
+  "weights": "C:\\dev\\tuning-resnet-50-emprio\\checkpoints\\best_maskrcnn.pth",
+  "score_op": 0.5,
+  "iou_match": 0.5,
+  "map_50": 0.8144001893378681,
+  "map_75": 0.6102618781335436,
+  "map_50_95": 0.5694191424136172,
+  "ap50_per_class": {
+    "cell": 0.8983619760856589,
+    "fragment": 0.7304384025900773
+  },
+  "ap75_per_class": {
+    "cell": 0.8351309992230355,
+    "fragment": 0.3853927570440516
+  },
+  "confusion": [
+    [
+      1513,
+      4,
+      216
+    ],
+    [
+      0,
+      744,
+      254
+    ],
+    [
+      39,
+      511,
+      0
+    ]
+  ],
+  "conf_labels": [
+    "cell",
+    "fragment",
+    "background"
+  ],
+  "n_matched": 2261,
+  "mean_iou_matched": 0.8705119317951903,
+  "n_tp": 2415,
+  "n_fp": 3652,
+  "total_gt": {
+    "cell": 1733,
+    "fragment": 998
+  },
+  "total_pred_op": {
+    "cell": 1552,
+    "fragment": 1259
+  },
+  "mean_dets_per_img": 8.895569620253164
+}
+  [+] 01_heatmap_spasial.png
+  [+] 02_confusion_matrix.png
+  [+] 03_precision_recall.png
+  [+] 04_ap_per_kelas.png
+  [+] 05_distribusi_skor.png
+  [+] 06_distribusi_iou.png
+  [+] 07_jumlah_prediksi_vs_asli.png
+  [+] 08_deteksi_per_gambar.png
+  [+] 09_total_objek.png
+
+[OK] Semua grafik tersimpan di C:\dev\tuning-resnet-50-emprio\doc\img\pred

@@ -1,0 +1,14 @@
+flowchart TD
+    subgraph FROZEN["DIBEKUKAN - pakai bobot COCO apa adanya, TIDAK belajar"]
+        F1["ResNet stage 1"]
+        F2["ResNet stage 2"]
+    end
+    subgraph TUNED["DILATIH ULANG - mulai dari bobot COCO, digeser pelan"]
+        T1["ResNet stage 3, 4, 5"]
+        T2["FPN"]
+        T3["RPN"]
+        T4["ROI box regressor"]
+    end
+    subgraph NEW["DIGANTI BARU - bobot acak, belajar dari nol"]
+        N1["Box predictor (kepala kelas) - 3 kelas"]
+    end

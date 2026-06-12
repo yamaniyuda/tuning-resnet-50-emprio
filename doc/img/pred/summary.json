@@ -1,0 +1,52 @@
+{
+  "n_images": 316,
+  "weights": "C:\\dev\\tuning-resnet-50-emprio\\checkpoints\\best_maskrcnn.pth",
+  "score_op": 0.5,
+  "iou_match": 0.5,
+  "map_50": 0.8144001893378681,
+  "map_75": 0.6102618781335436,
+  "map_50_95": 0.5694191424136172,
+  "ap50_per_class": {
+    "cell": 0.8983619760856589,
+    "fragment": 0.7304384025900773
+  },
+  "ap75_per_class": {
+    "cell": 0.8351309992230355,
+    "fragment": 0.3853927570440516
+  },
+  "confusion": [
+    [
+      1513,
+      4,
+      216
+    ],
+    [
+      0,
+      744,
+      254
+    ],
+    [
+      39,
+      511,
+      0
+    ]
+  ],
+  "conf_labels": [
+    "cell",
+    "fragment",
+    "background"
+  ],
+  "n_matched": 2261,
+  "mean_iou_matched": 0.8705119317951903,
+  "n_tp": 2415,
+  "n_fp": 3652,
+  "total_gt": {
+    "cell": 1733,
+    "fragment": 998
+  },
+  "total_pred_op": {
+    "cell": 1552,
+    "fragment": 1259
+  },
+  "mean_dets_per_img": 8.895569620253164
+}
